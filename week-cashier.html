@@ -2473,7 +2473,7 @@ function stampsHTML(offers,days,today){
   var h='';
   for(var d=1;d<=7;d++){
     var o=offers[d-1]||{}, on=days.indexOf(d)>=0, cls='st'+(on?' on':'')+(!on&&today&&d===today?' now':'')+(!on&&today&&d<today?' miss':'');
-    h+='<div class="'+cls+'"><div class="c">'+(on?CHECK:d)+'</div><div class="d">'+esc(o.ar||('اليوم '+d))+'</div></div>';
+    h+='<div class="'+cls+'"><div class="c">'+(on?CHECK:d)+'</div><div class="d">'+(o.ar?esc(o.ar):'مفاجأة 🎁')+'</div></div>';
   }
   return h+'<div class="st"><div class="c" style="background:#063F23;color:#F1D296;font-size:22px;box-shadow:0 0 0 1.5px #D9AE66" dir="ltr">'+days.length+'/7</div><div class="d">أختامك</div></div>';
 }

@@ -132,7 +132,7 @@ details summary{cursor:pointer;color:#0B5532;font-size:14px;margin-top:14px;text
       <h1>أسبوع هفنلي</h1>
       <div class="en">Heavenly Week · 1–7 Jan</div>
       <div class="msg" id="m1"></div>
-      <div class="rate" style="margin-top:12px;line-height:1.8">كل يوم خصم 20% على صنف مختلف، وكل عرض تشترونه نختّم لكم عليه ✓<br>3 أختام: خصم 10% على الوافل والبان كيك<br>5 أختام: خصم 50% على أي مشروب<br>7 أختام: خصم 70% على أي صنف 🤍<br><span style="font-family:'Cormorant Garamond';font-style:italic;font-size:15px;color:#8E6A2E">20% off a different item daily · collect stamps, unlock rewards</span></div>
+      <div class="rate" style="margin-top:12px;line-height:1.8">كل ليلة الساعة 10 مساءً تنكشف مفاجأة اليوم اللي بعده 🎁 وكل عرض تطلبونه نختّم لكم عليه ✓<br>3 أختام: خصم 10% على الوافل والبان كيك<br>5 أختام: خصم 50% على أي مشروب<br>7 أختام: خصم 70% على أي صنف 🤍<br><span style="font-family:'Cormorant Garamond';font-style:italic;font-size:15px;color:#8E6A2E">A new surprise every day · collect stamps, unlock rewards</span></div>
       <div id="todayBox1"></div>
       <label>رقم الجوال <small>Mobile</small></label>
       <input id="phone" inputmode="numeric" maxlength="14" placeholder="7XXXXXXXX">
@@ -171,7 +171,7 @@ function stampsHTML(offers,days,today){
   var h='';
   for(var d=1;d<=7;d++){
     var o=offers[d-1]||{}, on=days.indexOf(d)>=0, cls='st'+(on?' on':'')+(!on&&today&&d===today?' now':'')+(!on&&today&&d<today?' miss':'');
-    h+='<div class="'+cls+'"><div class="c">'+(on?CHECK:d)+'</div><div class="d">'+esc(o.ar||('اليوم '+d))+'</div></div>';
+    h+='<div class="'+cls+'"><div class="c">'+(on?CHECK:d)+'</div><div class="d">'+(o.ar?esc(o.ar):'مفاجأة 🎁')+'</div></div>';
   }
   return h+'<div class="st"><div class="c" style="background:#063F23;color:#F1D296;font-size:22px;box-shadow:0 0 0 1.5px #D9AE66" dir="ltr">'+days.length+'/7</div><div class="d">أختامك</div></div>';
 }
@@ -190,7 +190,7 @@ var INFO=null;
 function show(id){['vLoad','vClaim','vLookup','vHome'].forEach(function(s){$(s).classList.toggle('hide',s!==id)})}
 function todayHTML(info){
   if(!info) return '';
-  if(!info.day){ return '<div class="today"><b>يبدأ أسبوع هفنلي 1 يناير</b><small>Heavenly Week starts 1 Jan</small></div>'; }
+  if(!info.day){ return '<div class="today"><b>يبدأ أسبوع هفنلي 1 يناير</b><div style="font-size:14px;color:#4A4537">كل ليلة الساعة 10 مساءً تنكشف مفاجأة اليوم اللي بعده 🎁</div><small>Heavenly Week starts 1 Jan</small></div>'; }
   var o=info.today||{};
   return '<div class="today"><div style="font-size:13px;color:#8E6A2E">عرض اليوم · اليوم '+info.day+' من 7</div><b>'+esc(o.ar||'')+'</b>'+(o.offer_ar?'<div style="font-size:14.5px;color:#4A4537;margin-top:2px">'+esc(o.offer_ar)+'</div>':'')+'<small>'+esc(o.en||'')+(o.offer_en?' · '+esc(o.offer_en):'')+'</small></div>';
 }
